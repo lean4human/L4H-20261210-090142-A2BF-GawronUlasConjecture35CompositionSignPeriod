@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a positive even integer, put $A=\\{1,\\ldots,m\\}$ and $p=m+1$, and let $k$ be a nonnegative integer.",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ (m k : ℕ), 0 < m → Even m →\n    let p := m + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $i,n$, let $c_A(i,n)$ count the ordered lists of exactly $i$ parts from $A$ whose sum is $n$. Parts may repeat, and the empty list counts once for $i=n=0$.",
+      "id": "ordered-composition-count",
+      "lean_fragment": "let compositionCount (i n : ℕ) : ℕ :=\n      Nat.card {parts : Fin i → Fin m //\n        (Finset.univ.sum fun j : Fin i => (parts j).val + 1) = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $0^0=1$, define\n$$\nS_{A,k}(n)=\\sum_{i=0}^{n}(-1)^i i^k c_A(i,n),\n\\qquad\n\\varepsilon_{m,k}(n)=\\operatorname{sgn}\\bigl((-1)^n S_{A,k}(n)\\bigr),\n$$\nwhere $\\operatorname{sgn}(0)=0$.",
+      "id": "weighted-sum-and-sign",
+      "lean_fragment": "let weightedSum (n : ℕ) : ℤ :=\n      (Finset.range (n + 1)).sum fun i : ℕ =>\n        (-1 : ℤ) ^ i * (i : ℤ) ^ k * (compositionCount i n : ℤ)\n    let signAt (n : ℕ) : ℤ := Int.sign ((-1 : ℤ) ^ n * weightedSum n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $m$ and $k$, the least positive eventual period of $(\\varepsilon_{m,k}(n))_{n\\ge 0}$ is $2p$. That is, $2p$ is the least positive integer $d$ for which there exists a nonnegative integer $N$ such that $\\varepsilon_{m,k}(n+d)=\\varepsilon_{m,k}(n)$ for every $n\\ge N$.",
+      "id": "eventual-period",
+      "lean_fragment": "let eventualPeriod (d : ℕ) : Prop :=\n      0 < d ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → signAt (n + d) = signAt n\n    eventualPeriod (2 * p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, $2p$ is the least positive integer $d$ for which there exists a nonnegative integer $N$ such that $\\varepsilon_{m,k}(n+d)=\\varepsilon_{m,k}(n)$ for every $n\\ge N$.",
+      "id": "least-positive-period",
+      "lean_fragment": "(∀ d : ℕ, eventualPeriod d → 2 * p ≤ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k\\ge 2p$, there is a nonnegative integer $a$ such that, for every nonnegative integer $j$,\n$$\n\\varepsilon_{m,k}(a+j)=\n\\begin{cases}\n1,&j\\bmod 2p<p,\\\\\n-1,&j\\bmod 2p\\ge p.\n\\end{cases}\n$$\nThe starting index $a$ allows for a cyclic shift of the two blocks of length $p$.",
+      "id": "eventual-two-block-word",
+      "lean_fragment": "(2 * p ≤ k → ∃ start : ℕ, ∀ j : ℕ,\n        signAt (start + j) = if j % (2 * p) < p then (1 : ℤ) else -1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a049483c8dbe1f9ec72fde270dda93cf31da96b1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines ordered compositions by indexed part choices and records the least eventual period and the eventual positive and negative blocks up to cyclic shift.",
+      "credit": "Filip Gawron and Maciej Ulas proposed the conjecture and proved the order-zero case. The fixed TrureTuring dossier supplies the later written sign proof and credits the signed binomial argument in its Evidence section.",
+      "motivation": "For positive even m the source proves a periodic sign word at weight zero. The conjecture asks whether the same period length persists at positive weights and whether large weights give two sign blocks.",
+      "statement": "For every such $m$ and $k$, the least positive eventual period of $(\\varepsilon_{m,k}(n))_{n\\ge 0}$ is $2p$. That is, $2p$ is the least positive integer $d$ for which there exists a nonnegative integer $N$ such that $\\varepsilon_{m,k}(n+d)=\\varepsilon_{m,k}(n)$ for every $n\\ge N$.\n\nIf $k\\ge 2p$, there is a nonnegative integer $a$ such that, for every nonnegative integer $j$,\n$$\n\\varepsilon_{m,k}(a+j)=\n\\begin{cases}\n1,&j\\bmod 2p<p,\\\\\n-1,&j\\bmod 2p\\ge p.\n\\end{cases}\n$$\nThe starting index $a$ allows for a cyclic shift of the two blocks of length $p$.",
+      "title": "Gawron–Ulas Conjecture 3.5 on periodic signs of weighted composition sums"
+    },
+    "zh": {
+      "contribution": "冻结命题用按位置取值的有限函数计数有序分拆，明确最小正最终周期，并用起始下标表述允许循环平移的两个符号块。",
+      "credit": "Filip Gawron 和 Maciej Ulas 提出原猜想并证明零阶情形。TrureTuring 固定档案给出完整书面符号证明，档案的 Evidence 段另记带符号二项式论证的归功。",
+      "motivation": "原文证明正偶数部件上界在零阶时给出周期符号列，并据计算提出正阶时保持同一周期长度和高阶时形成正负两块的猜想。",
+      "statement": "对每个满足上述假设的 $m$ 和 $k$，数列 $(\\varepsilon_{m,k}(n))_{n\\ge 0}$ 的最小正最终周期为 $2p$。若存在非负整数 $N$，使得每个 $n\\ge N$ 都有 $\\varepsilon_{m,k}(n+d)=\\varepsilon_{m,k}(n)$，则称正整数 $d$ 为该数列的最终周期。\n\n若 $k\\ge 2p$，则存在非负整数 $a$，使得对每个非负整数 $j$ 都有\n$$\n\\varepsilon_{m,k}(a+j)=\n\\begin{cases}\n1,&j\\bmod 2p<p,\\\\\n-1,&j\\bmod 2p\\ge p.\n\\end{cases}\n$$\n起点 $a$ 的选取允许两个长度均为 $p$ 的符号块循环平移。",
+      "title": "Gawron–Ulas 关于有序分拆加权和符号周期的猜想 3.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090142-A2BF-GawronUlasConjecture35CompositionSignPeriod",
+  "review_scope": {
+    "boundary_cases": "The empty list at i=n=0 counts once, the zeroth power is one, and sign at zero is zero. The period includes its threshold index and the block sign changes precisely at remainder p.",
+    "correspondence": {
+      "conclusion": "The sign sequence has period 2(m+1) beyond a threshold and every positive eventual period is at least that large. At high orders a starting index realizes the recurring pair of opposite sign blocks.",
+      "correspondence": "Indexed functions are ordered compositions, their subtype cardinality supplies the integer weighted sum, and Int.sign gives the sign sequence. Natural thresholds and remainder tests express the two requested properties.",
+      "definitions": "The frozen ordered composition count uses positive parts from 1 through m. It then applies the §1 length weight, multiplies by the separate parity factor in the index, and takes the sign.",
+      "hypotheses": "All m,k are natural numbers with m positive and even. The high-order clause alone assumes k ≥ 2(m+1).",
+      "reviewer": "site-review-haFUlMJ61_F0CTTAu21-lJnWaCDSUah95Sfvm3aszEs",
+      "scope": "The frozen proposition covers the contextual sign statement including the source’s established k = 0 case. The printed integer formula has a separate refutation in the fixed dossier, which also gives a stronger threshold for its written sign proof.",
+      "source_statement": "Read Conjecture 3.5 on p. 8 together with its preceding Remark 3.4 on persistence of the sign period. The frozen manuscript states the contextual sign reading and explicitly expresses the period length as least positive eventual period."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the composition count, weighted sum, sign and period within the proposition. The source definitions are in §1 and §2. Proposition 3.3(2) provides historical support at order zero.",
+    "domains": "The parameters, composition lengths, totals, periods, thresholds, starting indices and offsets are natural numbers. Individual parts lie between 1 and m. The weighted values and signs lie in the integers.",
+    "nonvacuity": "The admissible domain includes m = 2 and k = 0, as well as high orders such as m = 2 and k = 6. Each natural tail and each residue class modulo 2p has arbitrarily large representatives.",
+    "preparer": "site-publication-a049483c8dbe1f9ec72fde270dda93cf31da96b1",
+    "reviewer": "site-review-haFUlMJ61_F0CTTAu21-lJnWaCDSUah95Sfvm3aszEs",
+    "source_sha256": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb",
+    "target_digest": "ec49b573f5c21a68cf68895b5345fe274ac102d32d924cb6608e6b723e426625"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Filip Gawron",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2401.17386v1, §3, Conjecture 3.5 and the preceding Remark 3.4, printed and PDF p. 8.",
+    "path": "README.md",
+    "prior_credit": "Gawron and Ulas prove the case $k=0$ in Proposition 3.3(2). Remark 3.4 motivates the sign formulation used here. The fixed TrureTuring dossier supplies a written proof of the sign conjecture and shows that the two-block form already holds for $k\\ge m-1$. The dossier also refutes eventual periodicity of the integer sequence displayed in the conjecture.\n\nGawron 与 Ulas 在 Proposition 3.3(2) 中证明了 $k=0$ 的情形。这里的符号表述依据 Remark 3.4。TrureTuring 固定档案给出符号猜想的书面证明，并证明当 $k\\ge m-1$ 时已有两个符号块。该档案也否证了猜想原公式所写整数数列的最终周期性。",
+    "revision": "a049483c8dbe1f9ec72fde270dda93cf31da96b1",
+    "sha256": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb"
+  },
+  "source_digest": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb",
+  "sources": {
+    "README.md": {
+      "sha256": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The sign interpretation of Gawron–Ulas Conjecture 3.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m k : ℕ), 0 < m → Even m →\n    let p := m + 1\n    let compositionCount (i n : ℕ) : ℕ :=\n      Nat.card {parts : Fin i → Fin m //\n        (Finset.univ.sum fun j : Fin i => (parts j).val + 1) = n}\n    let weightedSum (n : ℕ) : ℤ :=\n      (Finset.range (n + 1)).sum fun i : ℕ =>\n        (-1 : ℤ) ^ i * (i : ℤ) ^ k * (compositionCount i n : ℤ)\n    let signAt (n : ℕ) : ℤ := Int.sign ((-1 : ℤ) ^ n * weightedSum n)\n    let eventualPeriod (d : ℕ) : Prop :=\n      0 < d ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → signAt (n + d) = signAt n\n    eventualPeriod (2 * p) ∧\n      (∀ d : ℕ, eventualPeriod d → 2 * p ≤ d) ∧\n      (2 * p ≤ k → ∃ start : ℕ, ∀ j : ℕ,\n        signAt (start + j) = if j % (2 * p) < p then (1 : ℤ) else -1)\n",
+    "state": "preparing",
+    "target_digest": "ec49b573f5c21a68cf68895b5345fe274ac102d32d924cb6608e6b723e426625"
+  },
+  "target_id": "proposition"
+}

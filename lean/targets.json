@@ -24,6 +24,30 @@
           "value": "该猜想确定各加权阶数下的最小最终周期，并描述充分高阶时最终出现的正负符号块。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list at i=n=0 counts once, the zeroth power is one, and sign at zero is zero. The period includes its threshold index and the block sign changes precisely at remainder p.",
+        "correspondence": {
+          "conclusion": "The sign sequence has period 2(m+1) beyond a threshold and every positive eventual period is at least that large. At high orders a starting index realizes the recurring pair of opposite sign blocks.",
+          "correspondence": "Indexed functions are ordered compositions, their subtype cardinality supplies the integer weighted sum, and Int.sign gives the sign sequence. Natural thresholds and remainder tests express the two requested properties.",
+          "definitions": "The frozen ordered composition count uses positive parts from 1 through m. It then applies the §1 length weight, multiplies by the separate parity factor in the index, and takes the sign.",
+          "hypotheses": "All m,k are natural numbers with m positive and even. The high-order clause alone assumes k ≥ 2(m+1).",
+          "reviewer": "site-review-haFUlMJ61_F0CTTAu21-lJnWaCDSUah95Sfvm3aszEs",
+          "scope": "The frozen proposition covers the contextual sign statement including the source’s established k = 0 case. The printed integer formula has a separate refutation in the fixed dossier, which also gives a stronger threshold for its written sign proof.",
+          "source_statement": "Read Conjecture 3.5 on p. 8 together with its preceding Remark 3.4 on persistence of the sign period. The frozen manuscript states the contextual sign reading and explicitly expresses the period length as least positive eventual period."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the composition count, weighted sum, sign and period within the proposition. The source definitions are in §1 and §2. Proposition 3.3(2) provides historical support at order zero.",
+        "domains": "The parameters, composition lengths, totals, periods, thresholds, starting indices and offsets are natural numbers. Individual parts lie between 1 and m. The weighted values and signs lie in the integers.",
+        "evidence": {
+          "audit_sha256": "4993a9f63c1d6ff174accc3dadfeddee6739ad10024bcbf3555b3313993fe968",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c77761e6fc2707ff96d9975ad3ad3fe96863f0e06bfd0a733684602b88fb14b1"
+        },
+        "nonvacuity": "The admissible domain includes m = 2 and k = 0, as well as high orders such as m = 2 and k = 6. Each natural tail and each residue class modulo 2p has arbitrarily large representatives.",
+        "preparer": "site-publication-a049483c8dbe1f9ec72fde270dda93cf31da96b1",
+        "reviewer": "site-review-haFUlMJ61_F0CTTAu21-lJnWaCDSUah95Sfvm3aszEs",
+        "source_sha256": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb",
+        "target_digest": "ec49b573f5c21a68cf68895b5345fe274ac102d32d924cb6608e6b723e426625"
+      },
       "source": {
         "authors": [
           "Filip Gawron",
@@ -35,7 +59,7 @@
         "revision": "a049483c8dbe1f9ec72fde270dda93cf31da96b1",
         "sha256": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec49b573f5c21a68cf68895b5345fe274ac102d32d924cb6608e6b723e426625"
     }
   }
