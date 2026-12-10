@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed m is 2, which gives p = 3. The order k = 0 remains in the universal period assertion.",
+      "clause": "admissible-parameters",
+      "conclusion": "Every admissible parameter pair must satisfy the entire conjunction, and only the two-block conclusion has the extra lower bound on k.",
+      "definitions": "The parameter p is defined as m + 1, and Fin m part values shifted by one run through A = {1, …, m}.",
+      "dependencies": "The natural number type, its strict order, and Even express the parameter restrictions directly in Mathlib.",
+      "hypotheses": "The pair of hypotheses 0 < m and Even m is exactly the positive even restriction. The natural type of k supplies k ≥ 0.",
+      "nonvacuity": "For example m = 2 and k = 0 satisfy both restrictions on m and belong to the quantified domain.",
+      "quantifiers": "Both m and k are universally quantified over natural numbers. The hypotheses restrict m for every k.",
+      "scope_and_credit": "The finite consecutive part set and even parameter come from Gawron and Ulas, Proposition 3.3 and Conjecture 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has one choice function and its sum is zero. The subtype counts that empty composition once exactly at n = 0.",
+      "clause": "ordered-composition-count",
+      "conclusion": "Nat.card of the finite sum-constrained subtype is the count c_A(i,n). Distinct orders correspond to distinct functions.",
+      "definitions": "A choice function on Fin i is an ordered list. At each position a value of Fin m is sent to its positive part by adding one.",
+      "dependencies": "The function space has finite domain and codomain, and the sum-constrained subtype is finite, so Nat.card is the ordinary finite cardinality.",
+      "hypotheses": "Each part belongs to the allowed consecutive set, and the subtype requires its full sum to equal n. Equal parts may occupy different positions.",
+      "nonvacuity": "At m = 2 and i = 2, total 3 has the lists (1,2) and (2,1), both retained by the count.",
+      "quantifiers": "The definition is available for every natural length i and natural total n. It counts all valid assignments to the i indexed positions.",
+      "scope_and_credit": "The ordered composition definition is in §1, pp. 1–2. The zero-length convention agrees with Theorem 2.2(1) on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer zeroth power is 1, including 0^0. At n = 0 the empty composition gives sign 1 for k = 0 and sign 0 for k > 0.",
+      "clause": "weighted-sum-and-sign",
+      "conclusion": "The resulting integer sign is precisely ε_{m,k}(n), with values 1, 0 or -1, as used in every period and block assertion.",
+      "definitions": "The weight is the integer product of (-1)^i, i^k and the composition count. Int.sign is applied after the separate factor (-1)^n.",
+      "dependencies": "The definition uses Finset.range, natural exponents on integers, the natural-to-integer coercion, and Int.sign from Mathlib.",
+      "hypotheses": "The finite parts are positive, so lengths above n cannot contribute. No positive lower bound on k is needed for these definitions.",
+      "nonvacuity": "The zero index already yields a nonzero value at order zero, and at n = 1 the unique list (1) gives sign 1 at every allowed k.",
+      "quantifiers": "For each fixed m and k, weightedSum and signAt are defined for every n in the naturals. The sum ranges over all i from zero through n.",
+      "scope_and_credit": "The weight (-1)^i i^k comes from the §1 body formula on p. 2 and the identity after Lemma 2.1. The sign of the adjusted sum follows Remark 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail includes n = N. Taking N = 0 is permitted, which accommodates the purely periodic k = 0 case.",
+      "clause": "eventual-period",
+      "conclusion": "The first conjunct asserts that the specified number 2(m+1) is itself a positive eventual period of the sign sequence.",
+      "definitions": "eventualPeriod combines a strictly positive shift with equality between the sign at index n+d and the sign at index n on the tail.",
+      "dependencies": "The assertion uses the defined signAt and natural addition and order. The threshold is existential inside the parameter quantifiers.",
+      "hypotheses": "Positivity and evenness constrain m, k may be zero, and 2p is positive because p = m + 1 for an admissible m.",
+      "nonvacuity": "For any natural N, the domain n ≥ N contains N and arbitrarily large indices, so the tail equality cannot be vacuous.",
+      "quantifiers": "For the specified shift 2p there must be one threshold N for each m,k, followed by equality for every n at or beyond N.",
+      "scope_and_credit": "Remark 3.4 supplies the sign interpretation of Conjecture 3.5. Proposition 3.3(2) gives the order-zero case in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate d = 0 is excluded by eventualPeriod. The candidate d = 2p is included and yields equality in the lower bound.",
+      "clause": "least-positive-period",
+      "conclusion": "Every positive eventual period is at least 2p. Together with the first conjunct, this gives a least positive period equal to 2p.",
+      "definitions": "The relation eventualPeriod d already combines d > 0 with equality on a tail. Minimality uses the usual order on natural numbers.",
+      "dependencies": "The minimum uses the first conjunct and the same eventualPeriod predicate. The high-order block clause is independent of this formulation.",
+      "hypotheses": "The inequality applies when d is a positive eventual period of the same ε_{m,k}, under the outer assumptions on m and k.",
+      "nonvacuity": "The first conjunct supplies an actual candidate d = 2p, ensuring that the minimum compares periods of a nonempty set.",
+      "quantifiers": "The second conjunct tests every natural candidate d separately. Each eventualPeriod d can use its own threshold.",
+      "scope_and_credit": "This records the period-length reading using the pure period in Remark 3.4. The fixed dossier’s sign theorem states the least-period result explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the sign is +1. At j = p the inequality becomes false and gives −1. At j = 2p the remainder returns to 0.",
+      "clause": "eventual-two-block-word",
+      "conclusion": "Beyond some start the entire word consists of a positive block of length p followed by a negative block of length p, repeated at every offset.",
+      "definitions": "The remainder j modulo 2p identifies a place in the word. Residues from 0 through p−1 have sign +1, and residues from p through 2p−1 have sign −1.",
+      "dependencies": "The clause uses natural remainders with modulus 2p > 0 and the same signAt. Existence of a start encodes the allowable cyclic phase.",
+      "hypotheses": "The extra premise is 2p ≤ k, inclusive at equality. The universal period conjuncts also apply below this threshold.",
+      "nonvacuity": "The premise can hold, for instance m = 2 and k = 6. Each residue from 0 to 2p−1 recurs arbitrarily far beyond any witness start.",
+      "quantifiers": "After the high-order condition, there exists one natural starting index for the given m,k. Every natural offset j is tested at that same start.",
+      "scope_and_credit": "The threshold and word come from the last sentence of Conjecture 3.5 interpreted as signs. TrureTuring’s fixed written proof supplies the stronger threshold k ≥ m−1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c77761e6fc2707ff96d9975ad3ad3fe96863f0e06bfd0a733684602b88fb14b1",
+  "repository": "lean4human/L4H-20261210-090142-A2BF-GawronUlasConjecture35CompositionSignPeriod",
+  "reviewer_operation": "site-review-haFUlMJ61_F0CTTAu21-lJnWaCDSUah95Sfvm3aszEs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README supplies the full contextual sign statement of arXiv:2401.17386v1, §3, Remark 3.4 and Conjecture 3.5, with the §1 composition definition and weight, and the §2 zero conventions. The six clauses bind the positive even parameter and all natural orders, the ordered count, the adjusted sign, existence and minimality of the eventual period, and the complete conditional word with an allowed phase. Their excerpts and Lean fragments occur verbatim in the frozen files. The literal integer statement, the different questions on arbitrary allowed part sets, and the later sharp threshold have their own source coordinates.",
+  "source_digest": "033615a8c0e4ff3d59b1819f35c5fb1964116ff94bce20d815d8a03d962618fb",
+  "target_id": "proposition"
+}
